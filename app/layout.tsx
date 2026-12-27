@@ -8,7 +8,8 @@ import "./globals.css";
 const dmSans = DM_Sans({
   subsets: ["latin"],
   variable: "--font-dm-sans",
-  weight: ["400", "500", "700"],
+  // Variable font on purpose: listing static weights makes Google return
+  // /l/font?kit=…&skey=… URLs, which Turbopack (Next 16.3.5) fails to resolve.
 });
 
 // Accent words only — dropped into DM Sans headlines in italic.
