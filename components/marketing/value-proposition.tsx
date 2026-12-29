@@ -20,8 +20,8 @@ export function ValueProposition() {
           </p>
 
           <p className="self-start border-l-2 border-accent-blue pl-4 text-[15px] leading-relaxed text-ink-muted md:col-span-3 md:col-start-10 md:mt-2">
-            ResumeIQ checks yours against the actual posting, so you can decide:
-            send it as-is, spend ten minutes on the gaps, or move on.
+            ResumeIQ gives you a layout parsers can read and checks your content
+            against 15 fixed rules, so you know what to fix before you send it.
           </p>
         </div>
       </div>

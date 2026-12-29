@@ -9,8 +9,8 @@ export function HeroVisual() {
   return (
     <div className="hero-stage group relative mx-auto aspect-[1/1.08] w-full max-w-[300px]">
       <p className="sr-only">
-        Illustration: a resume being scanned, with two lines flagged and a
-        missing keyword.
+        Illustration: a resume being scanned, with lines flagged and a
+        missing phone number.
       </p>
 
       <div aria-hidden="true" className="absolute inset-0">
@@ -54,13 +54,13 @@ export function HeroVisual() {
           </div>
         </div>
 
-        {/* Missing-keyword chip. */}
+        {/* Missing-detail chip. */}
         <div
           className="float-item absolute right-0 top-[11%] z-10 transition-[translate] duration-500 group-hover:translate-x-1 group-hover:-translate-y-1"
           style={{ ["--dur" as string]: "3.6s", ["--delay" as string]: "-1.2s" }}
         >
           <span className="flex items-center gap-1.5 rounded-full border border-warn-soft bg-paper-raised px-3 py-1.5 text-[12px] font-bold text-warn shadow-[0_10px_24px_-12px_rgba(16,35,63,0.45)]">
-            <span className="text-[1.2em] leading-none">+</span> GraphQL
+            <span className="text-[1.2em] leading-none">+</span> Phone
           </span>
         </div>
 

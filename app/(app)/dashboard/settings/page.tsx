@@ -44,8 +44,8 @@ export default async function SettingsPage() {
         <CardHeader className="flex-col gap-1">
           <CardTitle className="text-warn">Delete account</CardTitle>
           <CardDescription>
-            Permanently deletes your account, resumes, uploaded files,
-            analyses, and saved jobs. This can&apos;t be undone.
+            Permanently deletes your account and resumes. This
+            can&apos;t be undone.
           </CardDescription>
         </CardHeader>
         <CardContent>

@@ -7,7 +7,6 @@ import { Download } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button, buttonVariants } from "@/components/ui/button";
-import { AiDraftingContext } from "@/components/builder/ai-notes";
 import { ResumeWorkspace, useResumeInsights } from "@/components/builder/workspace";
 import type { Update } from "@/components/builder/section-editors";
 import { saveGuestDraft } from "@/app/(app)/builder/actions";
@@ -99,7 +98,7 @@ export function PublicBuilder({ initial, loggedIn }: { initial: ResumeDoc; logge
   }
 
   return (
-    <AiDraftingContext.Provider value={loggedIn}>
+    <>
       <div className="sticky top-16 z-30 border-b border-line bg-paper/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-x-6 gap-y-3 px-5 py-3 lg:px-8">
           <div className="min-w-0">
@@ -135,6 +134,6 @@ export function PublicBuilder({ initial, loggedIn }: { initial: ResumeDoc; logge
           previewStickyClass="lg:top-[9.5rem] lg:max-h-[calc(100vh-11rem)]"
         />
       </div>
-    </AiDraftingContext.Provider>
+    </>
   );
 }

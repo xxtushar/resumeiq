@@ -7,7 +7,7 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
       // Signed-in areas and endpoints: nothing to index, and they redirect.
-      disallow: ["/dashboard", "/analyze", "/builder", "/api/", "/auth/"],
+      disallow: ["/dashboard", "/builder", "/api/", "/auth/"],
     },
     sitemap: `${SITE_URL}/sitemap.xml`,
   };

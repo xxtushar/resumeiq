@@ -2,14 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FilePenLine, LayoutGrid, Settings, Target } from "lucide-react";
+import { FilePenLine, LayoutGrid, Settings } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
 const NAV_ITEMS = [
   { label: "Dashboard", href: "/dashboard", match: "/dashboard", exact: true, icon: LayoutGrid, enabled: true },
   { label: "Builder", href: "/builder/new", match: "/builder", icon: FilePenLine, enabled: true },
-  { label: "Job analyses", href: "/dashboard/analyses", match: "/dashboard/analyses", icon: Target, enabled: true },
   { label: "Settings", href: "/dashboard/settings", match: "/dashboard/settings", icon: Settings, enabled: true },
 ];
 

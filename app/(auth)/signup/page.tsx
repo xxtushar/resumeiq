@@ -16,7 +16,7 @@ export default function SignupPage() {
         <CardHeader>
           <CardTitle>Create an account</CardTitle>
           <CardDescription>
-            Start analyzing and building resumes with ResumeIQ.
+            Save your resumes and come back to edit them.
           </CardDescription>
         </CardHeader>
         <CardContent>

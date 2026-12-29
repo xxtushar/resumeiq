@@ -26,7 +26,7 @@ test("forgot-password page renders and login links to it", async ({ page }) => {
 });
 
 test("protected pages redirect to login when logged out", async ({ page }) => {
-  for (const path of ["/dashboard/analyses", "/dashboard/settings", "/reset-password"]) {
+  for (const path of ["/dashboard", "/dashboard/settings", "/reset-password"]) {
     await page.goto(path);
     await expect(page).toHaveURL(/\/login$/);
   }

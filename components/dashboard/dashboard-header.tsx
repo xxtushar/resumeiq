@@ -10,20 +10,11 @@ const TITLES: { match: (pathname: string) => boolean; title: string; description
   {
     match: (p) => p === "/dashboard",
     title: "Dashboard",
-    description: "Your resume and job-match activity.",
-  },
-  {
-    match: (p) => p.startsWith("/dashboard/analyses"),
-    title: "Job analyses",
-    description: "Your full analysis history and saved jobs.",
+    description: "Your saved resumes.",
   },
   {
     match: (p) => p.startsWith("/dashboard/settings"),
     title: "Settings",
-  },
-  {
-    match: (p) => p.startsWith("/analyze"),
-    title: "Resume analysis",
   },
   {
     match: (p) => p.startsWith("/builder"),
@@ -57,9 +48,9 @@ export function DashboardHeader({ onOpenMenu }: { onOpenMenu: () => void }) {
         </div>
       </div>
 
-      <Link href="/analyze/new" className={buttonVariants({ size: "sm" })}>
+      <Link href="/builder/new" className={buttonVariants({ size: "sm" })}>
         <Plus size={16} strokeWidth={2} />
-        New analysis
+        New resume
       </Link>
     </header>
   );

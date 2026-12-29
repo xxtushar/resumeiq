@@ -17,7 +17,6 @@ export const LIMITS = {
   url: 200,
   summary: 1200,
   bullet: 400,
-  notes: 2000,
   bulletsPerEntry: 12,
   entries: 15,
   skillGroups: 12,
@@ -34,7 +33,6 @@ const short = z.string().max(LIMITS.shortText);
 const url = z.string().max(LIMITS.url);
 const id = z.string().min(1).max(64);
 const bullets = z.array(z.string().max(LIMITS.bullet)).max(LIMITS.bulletsPerEntry);
-const notes = z.string().max(LIMITS.notes).optional();
 
 export const contactSchema = z.object({
   fullName: short,
@@ -55,7 +53,6 @@ export const experienceSchema = z.object({
   end: monthValue,
   current: z.boolean(),
   bullets,
-  notes,
 });
 
 export const projectSchema = z.object({
@@ -66,7 +63,6 @@ export const projectSchema = z.object({
   start: monthValue,
   end: monthValue,
   bullets,
-  notes,
 });
 
 export const educationSchema = z.object({
@@ -101,7 +97,6 @@ export const resumeDocSchema = z.object({
   }),
   contact: contactSchema,
   summary: z.string().max(LIMITS.summary),
-  summaryNotes: notes,
   experience: z.array(experienceSchema).max(LIMITS.entries),
   projects: z.array(projectSchema).max(LIMITS.entries),
   education: z.array(educationSchema).max(LIMITS.entries),

@@ -27,9 +27,9 @@ const plexMono = IBM_Plex_Mono({
   weight: ["400", "500"],
 });
 
-const TITLE = "ResumeIQ — See how recruiters see your resume";
+const TITLE = "ResumeIQ — Build a resume that software can read";
 const DESCRIPTION =
-  "ResumeIQ analyzes your resume against any job description: match score, ATS compatibility, skill gaps, and specific edits to make before you hit send.";
+  "Free resume builder with a live ATS score from 15 fixed rules, a plain-text view of what the software reads, and a clean PDF. No sign-up needed.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

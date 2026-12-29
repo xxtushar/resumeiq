@@ -5,7 +5,6 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { deleteResume, renameResume } from "@/lib/db/resumes";
-import { removeResumeFile } from "@/lib/db/resume-files";
 
 const resumeIdSchema = z.string().uuid();
 const titleSchema = z
@@ -63,14 +62,6 @@ export async function deleteResumeAction(
   try {
     const deleted = await deleteResume(supabase, userId, id.data);
     if (!deleted) return { error: "Resume not found." };
-
-    if (deleted.storage_path) {
-      // The resume is already gone; a leftover file is only wasted space,
-      // so log instead of reporting the delete as failed.
-      await removeResumeFile(supabase, deleted.storage_path).catch((error) =>
-        console.error("[deleteResumeAction] file cleanup failed", error)
-      );
-    }
   } catch (error) {
     console.error("[deleteResumeAction]", error);
     return { error: "Couldn't delete that resume. Please try again." };

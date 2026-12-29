@@ -65,14 +65,14 @@ export function defaultResume(layout: ResumeLayout = "experienced"): ResumeDoc {
     projects: [
       {
         id: newId(),
-        name: "Job Match Tracker",
-        link: "github.com/aaravmehta/job-match",
-        tech: "Next.js, TypeScript, Supabase, OpenAI API",
+        name: "Job Application Tracker",
+        link: "github.com/aaravmehta/job-tracker",
+        tech: "Next.js, TypeScript, Supabase",
         start: "2024-03",
         end: "2024-05",
         bullets: [
-          "Built a web app that compares resumes with job descriptions and highlights missing keywords",
-          "Implemented semantic search over 10,000 job posts using pgvector embeddings",
+          "Built a web app that tracks job applications, deadlines and interview notes in one place",
+          "Implemented full-text search over 10,000 job posts using PostgreSQL indexes",
         ],
       },
     ],

@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 /**
  * Static illustration: the same resume as a person sees it, next to the raw
  * text an applicant tracking system extracts from it. Not connected to any
- * real analysis — names, employers and numbers are invented.
+ * real resume — names, employers and numbers are invented.
  */
 
 const NOTES = [
@@ -17,7 +17,7 @@ const NOTES = [
   },
   {
     n: "3",
-    text: "The job post asks for GraphQL four times. Your resume never says it.",
+    text: "Dates with no month. ResumeIQ writes every date one way: Mon YYYY – Present.",
   },
 ] as const;
 
@@ -149,13 +149,10 @@ function RobotView() {
       </p>
       <p className="text-shell-foreground">Tushar Singh</p>
       <p>Frontend Engineer</p>
-      <p className="mt-4">EXPERIENCE Fieldnote Labs 2021 — now</p>
+      <p className="mt-4">EXPERIENCE Fieldnote Labs <Flag n="3">2021 — now</Flag></p>
       <p>Built and maintained the component library used</p>
       <p>across four product teams; cut page weight by 38%</p>
       <p className="mt-4">Paperplane 2019 — 21 …</p>
-      <p className="mt-4">
-        <Flag n="3">[ GraphQL — not found ]</Flag>
-      </p>
       </div>
     </div>
   );

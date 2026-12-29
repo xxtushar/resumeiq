@@ -1,7 +1,7 @@
 const STEPS = [
-  { n: "01", line: "Upload your resume.", aside: "PDF, DOCX or plain text" },
-  { n: "02", line: "Paste the job you want.", aside: "No formatting needed" },
-  { n: "03", line: "Read the verdict.", aside: "Score, robot's view, gaps and edits" },
+  { n: "01", line: "Fill in your details.", aside: "Starts from a sample, no account needed" },
+  { n: "02", line: "Fix what the checks flag.", aside: "15 fixed rules, scored as you type" },
+  { n: "03", line: "Download the PDF.", aside: "One column, real text, A4 or Letter" },
 ] as const;
 
 export function HowItWorks() {
@@ -29,9 +29,9 @@ export function HowItWorks() {
                 <span className="text-[clamp(1.35rem,2.2vw,1.85rem)] font-bold leading-[1.2] tracking-[-0.025em] text-brand md:col-span-8">
                   {last ? (
                     <>
-                      Read the{" "}
+                      Download the{" "}
                       <span className="bg-success-soft px-1.5 font-display text-[1.1em] font-normal italic tracking-normal">
-                        verdict.
+                        PDF.
                       </span>
                     </>
                   ) : (

@@ -2,7 +2,7 @@
 
 import { useState, useTransition, type FormEvent } from "react";
 import Link from "next/link";
-import { Download, MoreHorizontal, Pencil, Trash2 } from "lucide-react";
+import { MoreHorizontal, Pencil, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
@@ -25,8 +25,6 @@ type Mode = "view" | "rename" | "confirmDelete";
 interface ResumeTitleProps {
   resumeId: string;
   title: string;
-  /** Whether an original uploaded file exists to download. */
-  hasFile: boolean;
   /** When set, the title links here and stretches over its positioned
    * parent, so a whole card stays clickable around the menu. */
   href?: string;
@@ -38,7 +36,6 @@ interface ResumeTitleProps {
 export function ResumeTitle({
   resumeId,
   title,
-  hasFile,
   href,
   redirectOnDelete = false,
   titleClassName,
@@ -121,8 +118,7 @@ export function ResumeTitle({
         className="relative z-10 flex w-full flex-wrap items-center justify-between gap-3 rounded-[4px] border border-warn/30 bg-warn-soft px-3 py-2"
       >
         <p className="text-[13.5px] text-ink">
-          Delete <span className="font-medium">{title}</span> and all its
-          analyses? This can&apos;t be undone.
+          Delete <span className="font-medium">{title}</span>? This can&apos;t be undone.
         </p>
         <div className="flex gap-2">
           <Button
@@ -176,14 +172,6 @@ export function ResumeTitle({
             <Pencil />
             Rename
           </DropdownMenuItem>
-          {hasFile && (
-            <DropdownMenuItem
-              render={<a href={`/api/resumes/${resumeId}/file`} />}
-            >
-              <Download />
-              Download original
-            </DropdownMenuItem>
-          )}
           <DropdownMenuSeparator />
           <DropdownMenuItem
             variant="destructive"

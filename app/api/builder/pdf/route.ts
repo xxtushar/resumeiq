@@ -17,8 +17,8 @@ const bodySchema = z.object({ content: resumeDocSchema });
 
 /**
  * Renders a resume sent in the request body to the ATS PDF template. Public
- * so the /resume-builder page works without an account: no AI call and
- * nothing stored, just validated input in and a PDF out.
+ * so the /resume-builder page works without an account: nothing
+ * stored, just validated input in and a PDF out.
  */
 export async function POST(request: Request) {
   if (!allowRequest(clientIp(request))) {

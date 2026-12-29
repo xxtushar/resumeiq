@@ -17,8 +17,7 @@ export function Footer() {
           <div>
             <Logo />
             <p className="mt-3 max-w-[34ch] text-[14px] leading-relaxed text-ink-muted">
-              See your resume the way hiring software and recruiters do&nbsp;—
-              then fix what matters.
+              A free resume builder with a live ATS score and a clean PDF.
             </p>
           </div>
 

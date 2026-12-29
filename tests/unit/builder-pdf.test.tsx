@@ -1,9 +1,19 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
 import { renderResumePdfBuffer } from "@/lib/pdf/resume-document";
-import { extractResumeText } from "@/lib/parsing";
+import { PDFParse } from "pdf-parse";
 import { emptyResume, type ResumeDoc } from "@/lib/builder/schema";
 import { defaultResume } from "@/lib/builder/default-resume";
+
+/** Reads the PDF back the way a parser would. */
+async function pdfText(data: Buffer) {
+  const parser = new PDFParse({ data });
+  try {
+    return (await parser.getText()).text;
+  } finally {
+    await parser.destroy();
+  }
+}
 
 const doc: ResumeDoc = {
   ...emptyResume("experienced"),
@@ -50,7 +60,7 @@ const doc: ResumeDoc = {
 describe("ATS PDF template", () => {
   it("produces a text PDF that parses back in reading order", async () => {
     const pdf = await renderResumePdfBuffer(doc, "Draft");
-    const text = await extractResumeText(pdf, "application/pdf");
+    const text = await pdfText(pdf);
 
     const order = ["Asha Rao", "asha@example.com", "SUMMARY", "EXPERIENCE", "Northwind Pay", "SKILLS", "EDUCATION"];
     const positions = order.map((s) => text.indexOf(s));
@@ -71,7 +81,7 @@ describe("ATS PDF template", () => {
 
   it("renders the default resume as one page of parseable text", async () => {
     const pdf = await renderResumePdfBuffer(defaultResume(), "Resume");
-    const text = await extractResumeText(pdf, "application/pdf");
+    const text = await pdfText(pdf);
     expect(text).toContain("Aarav Mehta");
     expect(text).toContain("aarav.mehta@example.com");
     expect(text).toContain("EXPERIENCE");

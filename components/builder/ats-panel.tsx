@@ -50,8 +50,8 @@ export function AtsPanel({ report }: { report: AtsReport }) {
             {scoreVerdict(report.score)}
           </p>
           <p className="mt-2 max-w-[36ch] text-[13px] leading-relaxed text-ink-muted">
-            ATS readiness of the content. It isn&apos;t a job match — run an analysis against a
-            posting for that.
+            ATS readiness of the content, from fixed rules. It doesn&apos;t compare your resume with
+            a job posting.
           </p>
         </div>
       </div>

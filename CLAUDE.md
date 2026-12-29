@@ -4,7 +4,7 @@
 
 ## Product
 
-ResumeIQ is an AI-powered resume analysis and optimization platform.
+ResumeIQ is a free, rule-based resume builder: live ATS checks, a plain-text robot view and PDF export. It has no AI features.
 
 ## Goal
 
@@ -17,8 +17,6 @@ Build a production-quality full-stack application rather than a demo.
 - Tailwind CSS
 - PostgreSQL
 - Supabase
-- pgvector
-- LLM API
 - Vercel
 
 ## Engineering Principles

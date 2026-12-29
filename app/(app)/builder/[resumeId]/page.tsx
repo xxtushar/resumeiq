@@ -1,4 +1,4 @@
-import { notFound, redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getResume, getLatestVersion } from "@/lib/db/resumes";
 import { ResumeTitle } from "@/components/resume-title";
@@ -15,7 +15,6 @@ export default async function BuilderPage(
 
   const resume = await getResume(supabase, userId, resumeId).catch(() => null);
   if (!resume) notFound();
-  if (resume.source !== "builder") redirect(`/analyze/${resume.id}`);
 
   const version = await getLatestVersion(supabase, userId, resumeId);
 
@@ -27,7 +26,6 @@ export default async function BuilderPage(
         <ResumeTitle
           resumeId={resume.id}
           title={resume.title}
-          hasFile={false}
           redirectOnDelete
           titleClassName="font-display text-[1.5rem] leading-tight text-ink"
         />

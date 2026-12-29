@@ -12,7 +12,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage title="Privacy Policy">
       <p>
-        ResumeIQ helps you analyze and improve your resume. Doing that means
+        ResumeIQ helps you build and improve your resume. Doing that means
         handling personal information — your resume usually contains your
         name, contact details, and work history. This policy explains what we
         collect, why, who else processes it, and how to delete it.
@@ -25,26 +25,7 @@ export default function PrivacyPage() {
           hashed password, and the name you add in Settings.
         </li>
         <li>
-          <strong>Resumes:</strong> files you upload (PDF, DOCX, or TXT), the
-          text we extract from them, and drafts you create in the builder.
-        </li>
-        <li>
-          <strong>Job descriptions</strong> you paste in, and the
-          requirements we extract from them.
-        </li>
-        <li>
-          <strong>Results:</strong> analyses, scores, and suggestions
-          generated for you.
-        </li>
-        <li>
-          <strong>Search data:</strong> numeric representations
-          (&ldquo;embeddings&rdquo;) of sections of your resume, used to match
-          them to job requirements. These are computed inside our database
-          provider.
-        </li>
-        <li>
-          <strong>Usage counts:</strong> how many AI requests you make each
-          day, so we can enforce fair-use limits.
+          <strong>Resumes:</strong> the drafts you save from the builder.
         </li>
       </ul>
       <p>
@@ -55,25 +36,14 @@ export default function PrivacyPage() {
       <h2>How we use it</h2>
       <p>
         Only to provide the service: to sign you in, store your resumes,
-        generate analyses and drafts, enforce usage limits, and send account
-        emails such as sign-up confirmation and password resets. We don&apos;t
+        create your PDFs, and send account emails such as sign-up confirmation and password resets. We don&apos;t
         sell your information or use it for advertising.
       </p>
 
       <h2>Who processes it</h2>
       <ul>
         <li>
-          <strong>Supabase</strong> hosts our database, file storage, and
-          sign-in system, and sends account emails.
-        </li>
-        <li>
-          <strong>Anthropic</strong> provides the AI model. When you run an
-          analysis or generate builder content, the relevant resume text and
-          job description are sent to Anthropic to produce the result. See{" "}
-          <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noreferrer">
-            Anthropic&apos;s privacy policy
-          </a>
-          .
+          <strong>Supabase</strong> hosts our database and sign-in system, and sends account emails.
         </li>
         <li>
           <strong>Our hosting provider</strong> serves the website and handles
@@ -89,8 +59,7 @@ export default function PrivacyPage() {
       <p>
         We keep your data while your account exists. You can delete
         individual resumes at any time. Deleting your account permanently
-        removes your account, uploaded files, resumes, job descriptions,
-        analyses, and usage records.
+        removes your account and resumes.
       </p>
 
       <h2>Your choices and rights</h2>
@@ -112,10 +81,10 @@ export default function PrivacyPage() {
 
       <h2>Security</h2>
       <p>
-        Your data is stored in a private database and storage bucket.
+        Your data is stored in a private database.
         Row-level access rules mean each account can only read its own
         records, and connections are encrypted in transit. No system is
-        perfectly secure, so please don&apos;t upload anything you
+        perfectly secure, so please don&apos;t add anything you
         wouldn&apos;t put on a resume.
       </p>
 

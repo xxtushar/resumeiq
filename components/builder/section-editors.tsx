@@ -1,7 +1,6 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { toast } from "sonner";
 
 import {
   AddButton,
@@ -12,7 +11,6 @@ import {
   TextField,
   move,
 } from "@/components/builder/fields";
-import { AiNotes, requestDraft, toBullets } from "@/components/builder/ai-notes";
 import {
   LIMITS,
   blankCertification,
@@ -70,25 +68,6 @@ export function SectionCard({
   );
 }
 
-/** Replaces bullets with an AI draft, with an Undo in the toast. */
-function applyBullets<K extends "experience" | "projects">(
-  key: K,
-  id: string,
-  next: string[],
-  previous: string[],
-  update: Update,
-) {
-  const ops = listOps(key, update);
-  ops.patch(id, { bullets: next } as Partial<Item<K>>);
-  if (previous.some((b) => b.trim())) {
-    toast.success("Bullets drafted.", {
-      action: { label: "Undo", onClick: () => ops.patch(id, { bullets: previous } as Partial<Item<K>>) },
-    });
-  } else {
-    toast.success("Bullets drafted. Edit anything that isn't quite right.");
-  }
-}
-
 export function ContactEditor({ doc, update }: { doc: ResumeDoc; update: Update }) {
   const set = (field: keyof ResumeDoc["contact"]) => (value: string) =>
     update((d) => ({ ...d, contact: { ...d.contact, [field]: value } }));
@@ -113,25 +92,6 @@ export function ContactEditor({ doc, update }: { doc: ResumeDoc; update: Update 
 }
 
 export function SummaryEditor({ doc, update }: { doc: ResumeDoc; update: Update }) {
-  async function draft() {
-    const context = [
-      doc.contact.headline && `Target role: ${doc.contact.headline}`,
-      doc.experience.filter((e) => e.title).length
-        ? `Roles: ${doc.experience.filter((e) => e.title).map((e) => [e.title, e.company].filter(Boolean).join(" at ")).join("; ")}`
-        : null,
-      `Notes: ${doc.summaryNotes ?? ""}`,
-    ]
-      .filter(Boolean)
-      .join("\n");
-    const result = await requestDraft("summary", context);
-    if (!result) return;
-    const previous = doc.summary;
-    update((d) => ({ ...d, summary: result.content.trim().slice(0, LIMITS.summary) }));
-    toast.success("Summary drafted.", previous.trim()
-      ? { action: { label: "Undo", onClick: () => update((d) => ({ ...d, summary: previous })) } }
-      : undefined);
-  }
-
   return (
     <SectionCard
       id="summary"
@@ -144,14 +104,7 @@ export function SummaryEditor({ doc, update }: { doc: ResumeDoc; update: Update 
         value={doc.summary}
         maxLength={LIMITS.summary}
         onChange={(summary) => update((d) => ({ ...d, summary }))}
-        placeholder="Full-stack developer who ships AI-integrated web products in Next.js and TypeScript…"
-      />
-      <AiNotes
-        notes={doc.summaryNotes ?? ""}
-        onNotesChange={(summaryNotes) => update((d) => ({ ...d, summaryNotes }))}
-        onDraft={draft}
-        actionLabel="Write summary"
-        placeholder="e.g. final-year CSE student, freelance web dev for 2 years, built a RAG resume tool, want backend/AI roles"
+        placeholder="Full-stack developer who ships web products in Next.js and TypeScript…"
       />
     </SectionCard>
   );
@@ -198,21 +151,6 @@ export function ExperienceEditor({ doc, update }: { doc: ResumeDoc; update: Upda
             onChange={(bullets) => ops.patch(e.id, { bullets })}
             placeholder="Built the checkout flow in Next.js, cutting drop-off by 18%"
           />
-          <AiNotes
-            notes={e.notes ?? ""}
-            onNotesChange={(notes) => ops.patch(e.id, { notes })}
-            actionLabel="Write bullets"
-            placeholder="What you worked on, the tools, and anything that improved — users, speed, revenue, time saved."
-            onDraft={async () => {
-              const input = [
-                `Role: ${[e.title, e.company].filter(Boolean).join(" at ")}`,
-                formatRange(e.start, e.end, e.current) && `Dates: ${formatRange(e.start, e.end, e.current)}`,
-                `Notes: ${e.notes ?? ""}`,
-              ].filter(Boolean).join("\n");
-              const result = await requestDraft("experience", input);
-              if (result) applyBullets("experience", e.id, toBullets(result), e.bullets, update);
-            }}
-          />
         </EntryShell>
       ))}
       {doc.experience.length < LIMITS.entries ? (
@@ -243,29 +181,14 @@ export function ProjectsEditor({ doc, update }: { doc: ResumeDoc; update: Update
           <div className="grid gap-4 sm:grid-cols-2">
             <TextField label="Project name" value={p.name} maxLength={LIMITS.shortText} onChange={(name) => ops.patch(p.id, { name })} placeholder="ResumeIQ" />
             <TextField label="Link" type="url" value={p.link} maxLength={LIMITS.url} onChange={(link) => ops.patch(p.id, { link })} placeholder="github.com/you/project" />
-            <TextField label="Tech used" value={p.tech} maxLength={LIMITS.shortText * 2} onChange={(tech) => ops.patch(p.id, { tech })} placeholder="Next.js, TypeScript, Supabase, pgvector" className="sm:col-span-2" />
+            <TextField label="Tech used" value={p.tech} maxLength={LIMITS.shortText * 2} onChange={(tech) => ops.patch(p.id, { tech })} placeholder="Next.js, TypeScript, Supabase" className="sm:col-span-2" />
             <MonthYearField label="Start" value={p.start} onChange={(start) => ops.patch(p.id, { start })} />
             <MonthYearField label="End" value={p.end} onChange={(end) => ops.patch(p.id, { end })} />
           </div>
           <BulletList
             bullets={p.bullets}
             onChange={(bullets) => ops.patch(p.id, { bullets })}
-            placeholder="Built a RAG pipeline over resume chunks with pgvector, matching job requirements to evidence"
-          />
-          <AiNotes
-            notes={p.notes ?? ""}
-            onNotesChange={(notes) => ops.patch(p.id, { notes })}
-            actionLabel="Write bullets"
-            placeholder="What it does, how you built it, and any usage or results."
-            onDraft={async () => {
-              const input = [
-                `Project: ${p.name}`,
-                p.tech && `Tech: ${p.tech}`,
-                `Notes: ${p.notes ?? ""}`,
-              ].filter(Boolean).join("\n");
-              const result = await requestDraft("project", input);
-              if (result) applyBullets("projects", p.id, toBullets(result), p.bullets, update);
-            }}
+            placeholder="Built a resume builder with live content checks and PDF export in Next.js"
           />
         </EntryShell>
       ))}

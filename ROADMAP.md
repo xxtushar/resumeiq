@@ -15,38 +15,19 @@
 - [x] Logout
 - [x] Protected routes
 
-## Phase 2 — Resume ingestion
-- [x] PDF upload
-- [x] File validation
-- [x] Text extraction
-- [x] Resume storage
+## Phase 2 — Resume builder
+- [x] Structured sections with a live preview
+- [x] ATS score from 15 fixed rules
+- [x] Plain-text robot view
+- [x] PDF export (A4 and Letter)
+- [x] Public builder, no account needed
 
-## Phase 3 — Resume analysis
-- [x] Resume parser
-- [x] AI analysis
-- [x] Structured output
-- [x] Score calculation
+## Phase 3 — Dashboard
+- [x] Saved resumes
+- [x] Rename and delete
+- [x] Account settings and deletion
 
-## Phase 4 — Job matching
-- [x] Job input
-- [x] Job parsing
-- [x] Matching engine
-- [x] Match score
-
-## Phase 5 — RAG
-- [x] Chunking
-- [x] Embeddings
-- [x] pgvector
-- [x] Retrieval
-- [x] Context generation
-
-## Phase 6 — Dashboard
-- [x] Resume dashboard
-- [x] Scores
-- [x] Recommendations
-- [x] History
-
-## Phase 7 — Production
+## Phase 4 — Production
 - [x] Testing
 - [x] Security
 - [ ] Performance
@@ -56,13 +37,13 @@
 
 ## Launch board (minor project showcase)
 
-Goal: finished and presentable, not a running product. AI stays off (no key).
+Goal: finished and presentable, not a running product.
 
 Must do:
 - [ ] Supabase → Auth → Email: turn off "Confirm email" (you)
 - [ ] Supabase → Auth → URL Configuration: Site URL + redirect URL (you)
 - [ ] Send the real contact email for Privacy/Terms (you → Claude swaps it)
-- [x] Show "AI analysis is off in this demo" instead of a failure (Claude)
+- [x] Remove the AI analysis code, which never ran live
 - [ ] Sign up once on the live site and click through every page (you + Claude)
 
 Nice to have (skip if short on time):
@@ -70,4 +51,4 @@ Nice to have (skip if short on time):
 - [ ] Rename the Vercel project for a nicer URL
 - [ ] Screenshots + live link in README for the submission
 
-Skipped on purpose: AI features, custom email (SMTP), analytics, performance work.
+Skipped on purpose: custom email (SMTP), analytics, performance work.

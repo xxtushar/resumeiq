@@ -4,7 +4,7 @@ import { HeroVisual } from "@/components/marketing/hero-visual";
 import { buttonVariants } from "@/components/ui/button";
 
 export function Hero({ loggedIn = false }: { loggedIn?: boolean }) {
-  const href = loggedIn ? "/analyze/new" : "/signup";
+  const href = loggedIn ? "/builder/new" : "/resume-builder";
 
   return (
     <section className="mx-auto w-full max-w-[1280px] px-6 pb-20 pt-12 md:px-10 md:pb-24 md:pt-16">
@@ -15,27 +15,27 @@ export function Hero({ loggedIn = false }: { loggedIn?: boolean }) {
             className="animate-rise-in text-[12px] font-medium uppercase tracking-[0.2em] text-accent-blue"
             style={{ animationDelay: "0ms" }}
           >
-            Your resume, through their eyes
+            Free resume builder
           </p>
 
           <h1
             className="animate-rise-in mt-6 text-[clamp(2.4rem,4.6vw,4.4rem)] font-bold leading-[1] tracking-[-0.045em] text-brand"
             style={{ animationDelay: "60ms" }}
           >
-            See how{" "}
+            Build a resume that{" "}
             <span className="font-display text-[1.1em] font-normal italic tracking-[-0.01em] text-accent-blue">
-              recruiters
+              software
             </span>{" "}
-            see your resume.
+            can read.
           </h1>
 
           <p
             className="animate-rise-in mt-7 max-w-[44ch] text-[17px] leading-relaxed text-ink"
             style={{ animationDelay: "120ms" }}
           >
-            Upload your resume, paste the job you want, and see it the way the
-            hiring software and the recruiter do&nbsp;— plus the few edits that
-            would change the answer.
+            Fill in your details and watch the page, the ATS score and the
+            plain text that hiring software reads update as you type. Then
+            download a clean PDF.
           </p>
 
           <div
@@ -43,7 +43,7 @@ export function Hero({ loggedIn = false }: { loggedIn?: boolean }) {
             style={{ animationDelay: "160ms" }}
           >
             <Link href={href} className={buttonVariants({ size: "lg" })}>
-              Analyze your resume
+              Build your resume
             </Link>
             <a
               href="#how-it-works"
@@ -58,9 +58,9 @@ export function Hero({ loggedIn = false }: { loggedIn?: boolean }) {
             style={{ animationDelay: "200ms" }}
           >
             <span className="font-display text-[19px] italic text-brand">
-              Two minutes,
+              No sign-up,
             </span>{" "}
-            upload to verdict. Free to try.
+            no cost. Your draft is kept in your browser.
           </p>
         </div>
 
